@@ -1,3 +1,3 @@
 """Vigía de precios: vigila precios y avisa cuando bajan."""
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"

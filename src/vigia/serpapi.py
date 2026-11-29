@@ -83,9 +83,14 @@ def matches_model(title: str, model: str | None) -> bool:
     Se ignoran mayúsculas, espacios, puntos y guiones: 'ECAM 22-110' también vale.
     Pero el modelo no puede seguir pegado a otra letra o número:
     'Ultimate 2' NO vale para 'Ultimate 2C', que es otro mando.
+    Varios modelos válidos se separan con '|': 'AIO3540|AIO3545'.
     """
     if not model:
         return True
+    return any(_has_model(title, m) for m in model.split("|") if m.strip())
+
+
+def _has_model(title: str, model: str) -> bool:
     chars = re.sub(r"[\s.\-_/]", "", model.lower())
     pattern = r"[\s.\-_/]*".join(re.escape(c) for c in chars)
     return re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9])", title.lower()) is not None

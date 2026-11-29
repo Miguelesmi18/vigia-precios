@@ -108,3 +108,13 @@ def test_shopping_retries_once_after_server_error():
     offers = client.shopping("8BitDo Ultimate 2", model="Ultimate 2")
     assert session.calls == 2
     assert [o.title for o in offers] == ["Mando 8BitDo Ultimate 2"]   # la funda, fuera
+
+
+def test_several_models_separated_by_bar():
+    models = "AIO3535|AIO3535g|AIO3540|AIO3545"
+    assert matches_model("Braun All-in-One Series 3 8in1 Grooming Kit AIO3545", models)
+    assert matches_model("Braun Recortadora Todo en Uno Series 3, AIO3535g, Gris", models)
+    assert matches_model("Braun AIO3540 Electrodoméstico", models)
+    assert not matches_model("Cortapelos Braun AIO3560", models)
+    assert not matches_model("Recortadora All-in-One AIO5540 Braun", models)
+    assert not matches_model("Afeitadora eléctrica Braun Series 3 3040s", models)
