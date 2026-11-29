@@ -61,7 +61,7 @@ def test_report_budget_and_serpapi(monkeypatch):
     monkeypatch.setenv("CHRISTMAS_BUDGET", "400")
     conn = make_db()
     db.log_api_call(conn, "serpapi")
-    text = build_report(conn, now=datetime.now(timezone.utc), include_server=False)
+    text = build_report(conn, now=NOW, include_server=False)
     # Todo hoy: 40,64 (claves) + 299,90 + 89,99 = 430,53
     assert "🎁 Comprarlo todo hoy: 430,53 € · a tus precios: 405,00 €" in text
     assert "Presupuesto 400,00 €: te pasas 30,53 €" in text

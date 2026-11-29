@@ -42,6 +42,7 @@ BRANDS = [
     "siemens", "bosch", "saeco", "sage", "breville", "dolce gusto", "jura",
     "samsung", "xiaomi", "lg", "sony", "nintendo", "playstation", "lenovo", "hp",
     "asus", "logitech", "razer", "8bitdo", "steelseries", "corsair", "hyperx", "dyson", "rowenta", "moulinex", "tefal", "taurus", "smeg",
+    "wahl", "braun", "remington", "babyliss", "oral-b",
 ]
 
 # "Amazon.es - Seller", "vendedor externo"...: vende un tercero, no la tienda

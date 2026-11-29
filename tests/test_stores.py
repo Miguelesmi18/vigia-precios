@@ -49,3 +49,8 @@ def test_foreign_shops():
     assert not stores.is_foreign("PcComponentes")
     assert not stores.is_foreign("delonghi.es")
     assert "extranjera" in stores.describe("reichelt.de", stores.UNKNOWN)
+
+
+def test_grooming_brand_stores_are_official():
+    assert stores.classify("Wahl EU") == stores.OFFICIAL
+    assert stores.classify("Braun") == stores.OFFICIAL
