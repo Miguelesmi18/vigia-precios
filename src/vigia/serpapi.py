@@ -103,9 +103,23 @@ ACCESSORY_WORDS = ("funda", "estuche", "carcasa", "protector", "adaptador", "cab
 
 
 def looks_like_accessory(title: str, query: str = "") -> bool:
-    words = set(re.findall(r"[a-záéíóúñü]+", title.lower()))
-    wanted = set(re.findall(r"[a-záéíóúñü]+", query.lower()))
-    return any(w in words and w not in wanted for w in ACCESSORY_WORDS)
+    """¿Es un accesorio (funda, adaptador...) y no el producto que buscas?
+
+    Solo cuenta si la palabra de accesorio va ANTES del producto
+    ("Funda de silicona para 8BitDo...") o lleva "para/for" detrás
+    ("DeLonghi filtro de agua para Magnifica"). Así no se descartan
+    unos cascos "Razer Hammerhead ... con estuche de carga".
+    """
+    words = re.findall(r"[a-z0-9áéíóúñü]+", title.lower())
+    wanted = set(re.findall(r"[a-z0-9áéíóúñü]+", query.lower()))
+    # dónde empieza el producto: la primera palabra de la búsqueda que aparece
+    product_at = next((i for i, w in enumerate(words) if w in wanted), len(words))
+    for i, w in enumerate(words):
+        if w in ACCESSORY_WORDS and w not in wanted:
+            if i < product_at or any(x in ("para", "for", "compatible")
+                                     for x in words[i + 1:]):
+                return True
+    return False
 
 
 class SerpApiClient:

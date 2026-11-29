@@ -118,3 +118,16 @@ def test_several_models_separated_by_bar():
     assert not matches_model("Cortapelos Braun AIO3560", models)
     assert not matches_model("Recortadora All-in-One AIO5540 Braun", models)
     assert not matches_model("Afeitadora eléctrica Braun Series 3 3040s", models)
+
+
+def test_charging_case_of_earbuds_is_not_an_accessory():
+    from vigia.serpapi import looks_like_accessory
+    q = "Razer Hammerhead V3 X HyperSpeed"
+    assert not looks_like_accessory(
+        "Razer Hammerhead V3 X HyperSpeed Auriculares inalámbricos con estuche de carga", q)
+    assert not looks_like_accessory("Razer Hammerhead V3 X Wireless Earbuds Charging Case", q)
+    # pero una funda PARA los cascos sí es un accesorio
+    assert looks_like_accessory("Funda de silicona para Razer Hammerhead V3 X", q)
+    assert looks_like_accessory("Razer Hammerhead case cover for earbuds", q)
+    # y un filtro PARA la cafetera también
+    assert looks_like_accessory("DeLonghi filtro de agua para Magnifica S", "DeLonghi Magnifica S")
